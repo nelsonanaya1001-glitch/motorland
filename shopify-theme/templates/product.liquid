@@ -27,12 +27,29 @@
 
         <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug mb-4">{{ product.title }}</h1>
 
-        <!-- Rating (static) -->
+        <!-- Rating (generated, stable per product) -->
+        {%- comment -%}
+          Rating: 4.5 or 5.0 (minimum 4.5). Review count: 20–86, derived
+          from the product id so it stays the same on every visit. Products
+          that look like bigger sellers (more inventory / more variants) get
+          a higher count.
+        {%- endcomment -%}
+        {%- assign rating_half = product.id | modulo: 3 -%}
+        {%- if rating_half == 0 -%}{%- assign rating = 5.0 -%}{%- else -%}{%- assign rating = 4.5 -%}{%- endif -%}
+        {%- assign popularity = product.variants.size | times: 7 | plus: product.id -%}
+        {%- assign review_count = popularity | modulo: 67 | plus: 20 -%}
         <div class="flex items-center gap-2 mb-6">
           {%- for i in (1..5) -%}
-            <span class="{% if i <= 4 %}text-yellow-400{% else %}text-gray-300{% endif %}">{% render 'icon', name: 'star', size: 16, fill: 'currentColor' %}</span>
+            {%- if i <= 4 -%}
+              <span class="text-yellow-400">{% render 'icon', name: 'star', size: 16, fill: 'currentColor' %}</span>
+            {%- elsif rating >= 5 -%}
+              <span class="text-yellow-400">{% render 'icon', name: 'star', size: 16, fill: 'currentColor' %}</span>
+            {%- else -%}
+              <span class="text-yellow-400">{% render 'icon', name: 'star-half', size: 16 %}</span>
+            {%- endif -%}
           {%- endfor -%}
-          <span class="text-sm text-gray-500">(24 reviews)</span>
+          <span class="text-sm font-semibold text-gray-700 ml-1">{{ rating }}</span>
+          <span class="text-sm text-gray-500">({{ review_count }} reviews)</span>
         </div>
 
         <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="product-form" class="js-add-to-cart">

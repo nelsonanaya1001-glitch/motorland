@@ -41,11 +41,16 @@
       </div>
       <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
         {%- assign brand_names = "BMW,Chevrolet,Mazda,Toyota,Ford,Nissan" | split: "," -%}
-        {%- assign brand_imgs = "https://motorlandmia.com/cdn/shop/collections/bmw-logo-1997.webp?v=1769059521&width=400,https://motorlandmia.com/cdn/shop/collections/unnamed_1.jpg?v=1769060352&width=400,https://motorlandmia.com/cdn/shop/collections/Mazda.webp?v=1769059539&width=400,https://motorlandmia.com/cdn/shop/collections/unnamed_2.jpg?v=1769061874&width=400,https://motorlandmia.com/cdn/shop/collections/unnamed_3.jpg?v=1769061961&width=400,https://motorlandmia.com/cdn/shop/collections/2c140d83-5e05-4581-bad6-3ab8c362735f.png?v=1771015890&width=400" | split: "," -%}
         {%- for name in brand_names -%}
-          <a href="{{ routes.search_url }}?q={{ name | downcase | url_encode }}" class="group bg-white hover:bg-red-600 border border-gray-200 hover:border-red-600 rounded-lg p-4 flex flex-col items-center gap-3 transition-colors duration-200 shadow-sm hover:shadow-md overflow-hidden">
+          {%- assign handle = name | handleize -%}
+          {%- assign coll = collections[handle] -%}
+          <a href="{%- if coll.url != blank -%}{{ coll.url }}{%- else -%}{{ routes.search_url }}?q={{ name | downcase | url_encode }}{%- endif -%}" class="group bg-white hover:bg-red-600 border border-gray-200 hover:border-red-600 rounded-lg p-4 flex flex-col items-center gap-3 transition-colors duration-200 shadow-sm hover:shadow-md overflow-hidden">
             <div class="w-14 h-14 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-200">
-              <img src="{{ brand_imgs[forloop.index0] }}" alt="{{ name }}" class="max-w-full max-h-full object-contain">
+              {%- if coll.image != blank -%}
+                <img src="{{ coll.image | image_url: width: 200 }}" alt="{{ name }}" class="max-w-full max-h-full object-contain">
+              {%- else -%}
+                <span class="text-3xl font-black text-gray-300">{{ name | slice: 0, 1 }}</span>
+              {%- endif -%}
             </div>
             <span class="text-xs font-bold tracking-wide uppercase text-gray-500 group-hover:text-white transition-colors duration-200">{{ name }}</span>
           </a>
