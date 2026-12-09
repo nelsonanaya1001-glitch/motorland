@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Filter, SlidersHorizontal } from "lucide-react";
-import { searchProducts } from "@/lib/shopify";
+import { searchProducts } from "@/lib/ebay";
 
 const CATEGORIES = [
   { label: "All Parts", value: "" },

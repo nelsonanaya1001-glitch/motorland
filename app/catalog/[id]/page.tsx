@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ShoppingCart, ArrowLeft, ShieldCheck, Truck, RefreshCw, Star, Package } from "lucide-react";
-import { getProduct, searchProducts } from "@/lib/shopify";
+import { getProduct, searchProducts } from "@/lib/ebay";
 
 interface Props {
   params: Promise<{ id: string }>;
